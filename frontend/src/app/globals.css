@@ -1,0 +1,82 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+@import "tailwindcss";
+
+@theme {
+  /* Berko: deep slate-green ground, mint accent */
+  --color-bg: #080b0a;
+  --color-surface: #0f1512;
+  --color-surface-2: #141b18;
+  --color-surface-3: #1c2620;
+  --color-border: #1e2a25;
+  --color-border-soft: #16201c;
+
+  --color-content: #e8f0ec;
+  --color-content-dim: #8ea39a;
+  --color-content-faint: #5d6f68;
+
+  --color-accent: #2fd39a;
+  --color-accent-hover: #26bd8a;
+  --color-accent-soft: #10231d;
+  --color-accent-ink: #04221a;
+
+  --color-up: #2fd39a;
+  --color-down: #f6555f;
+  --color-info: #4aa8ff;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-content);
+}
+
+/* Autofill otherwise paints inputs bright blue/white in Chrome. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-content);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-surface-2) inset;
+  caret-color: var(--color-content);
+}
+
+/* Slim scrollbars so dense panels don't get chunky OS bars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-3) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-surface-3);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes berko-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: berko-marquee 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
